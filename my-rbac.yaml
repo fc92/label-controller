@@ -1,0 +1,36 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: label-controller-pods-view-binding
+subjects:
+  - kind: ServiceAccount
+    name: label-controller-catalog
+    namespace: olm
+roleRef:
+  kind: ClusterRole
+  name: label-controller-manager-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: label-controller-events
+  namespace: olm
+rules:
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: label-controller-events-binding
+  namespace: olm
+subjects:
+  - kind: ServiceAccount
+    name: label-controller-catalog
+    namespace: olm
+roleRef:
+  kind: Role
+  name: label-controller-events
+  apiGroup: rbac.authorization.k8s.io

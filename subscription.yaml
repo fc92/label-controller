@@ -1,0 +1,12 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: label-controller-sub
+  namespace: operators
+spec:
+  channel: alpha
+  name: label-controller
+  source: label-controller-catalog
+  sourceNamespace: olm
+  installPlanApproval: Automatic
+

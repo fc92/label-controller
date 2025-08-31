@@ -1,0 +1,6 @@
+apiVersion: example.com/v1alpha1
+kind: LabelController
+metadata:
+  name: example-labelcontroller
+spec:
+  # remplir avec vos champs spec

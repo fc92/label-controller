@@ -1,0 +1,11 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: label-controller-catalog
+  namespace: olm
+spec:
+  sourceType: grpc
+  image: harbor.lab.dev/olm/controller:latest
+  displayName: "Label Controller Catalog"
+  publisher: "fc92"
+
